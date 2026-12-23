@@ -49,8 +49,32 @@ select{background:transparent;color:inherit;border:0;font:24px Georgia,serif;max
 footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0}
 @media(max-width:540px){section{padding:19px 14px}h1{font-size:26px}.brand{gap:6px}.brand svg{width:44px}h2{font-size:22px}#keys{gap:4px}#keys button{font-size:20px;height:53px;border-radius:8px}.caption{font-size:12px}.dial{margin:14px auto 6px}#hint{min-height:40px}.tag{padding:6px 10px}}
 
-#diagram{display:block;width:min(100%,470px);margin:6px auto 0}
-.legend{display:flex;justify-content:center;gap:16px;color:#155753;font-size:13px}
+:root{color-scheme:light dark;--ink:#115350;--open:#fffef9;--glaze:#cae5db;--edge:#77aba1;--muted:#506e69;--line:#dbe5de}
+.score{display:flex;align-items:center;justify-content:space-between;gap:8px;border-block:1px solid var(--line);margin:6px 0 12px;padding:4px 0}
+#progress{margin:0;font-size:15px;line-height:1.4}
+#written{font:600 26px/1.15 Georgia,serif;color:var(--ink)}
+#staff{width:94px;flex:none;color:var(--ink)}
+#diagram{display:block;width:min(100%,432px);margin:auto;color:var(--ink)}
+#holes circle{fill:var(--open);stroke:var(--ink);stroke-width:2.5}
+#holes .covered,.covered{fill:var(--ink)}
+.legend,.legend span{display:flex;align-items:center;justify-content:center;gap:6px}
+.legend{gap:16px;color:var(--muted);font-size:13px;margin-top:4px}
+.legend i{width:13px;height:13px;border:2px solid var(--ink);border-radius:50%;background:var(--open)}
+.legend span:first-child i{background:var(--ink)}
+#keys button{padding:0}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#b2f7e8;--open:#142928;--glaze:#325754;--edge:#67958e;--muted:#c0d5d0;--line:#425855}
+ body{background:#142120;color:#e5f5ef}
+ section{background:#20302f;border-color:var(--line)}
+ .tag{border-color:#68837e}
+ .caption,footer{color:var(--muted)}
+ .brand path{fill:var(--ink)}.brand g{fill:#142120}
+ #keys button{background:#334745;border-color:#405956}
+ #keys button.done{background:#28645b;border-color:#438276}
+ #keys button.target{outline-color:var(--ink)}
+ #keys button:hover,#keys button.playing{background:#ffcca8;color:#183633}
+ #keys button.heard{background:var(--ink);color:#163f40}
+}
 #tip{text-align:center;margin:10px auto 0;line-height:1.4;font-size:15px;max-width:460px}
 #keys.song button{flex:1 0 14%;height:42px}
 #keys.song button:nth-child(n+7):nth-child(-n+14){flex-basis:10%}
@@ -65,6 +89,9 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
  main{margin-top:12px}header{margin-bottom:10px}#panel{padding:13px 16px}
  .dial{width:78%;margin:0 auto}#note{font-size:43px}#mic{margin:8px auto;padding:12px 20px}
  #hint{min-height:20px;font-size:13px}#scale{margin-top:10px;padding:12px 14px}
+ #staff{width:82px}
+ .score{margin:4px 0 9px;padding:0}
+ #guide{margin-top:9px}
  #tip{font-size:14px}#keys.song button{height:34px}
 }
 </style>
@@ -85,28 +112,39 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
 <div id="note">–</div></div>
 <p id="reading">Waiting for a note</p>
 <button id="mic"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><span>Start microphone</span></button>
-<p id="hint" role="status">Allow microphone access, then play one steady note.</p>
+<p id="hint" role="status">Allow mic access, then play a steady note.</p>
 </section>
 <section id="scale">
 <div class="row"><select id="exercise" aria-label="Practice mode"><option value="scale">C major scale</option><option value="song">Hot Cross Buns</option><option value="free">Free play</option></select><button id="restart">Restart</button></div>
-<p id="progress" role="status"></p>
-<div id="lesson">
-<svg viewBox="0 0 400 148" role="img" id="diagram" fill="#163f40" font-size="12" text-anchor="middle">
-<g stroke="#526e6b" stroke-width="1.2">
-<path d="M3 42H100 M3 54H100 M3 66H100 M3 78H100 M3 90H100"/>
-<path id="ledger" d="M59 30H87 M59 18H87"/>
+<div class="score" role="status">
+<div><div id="written"></div><p id="progress"></p></div>
+<svg viewBox="0 4 108 104" id="staff" aria-hidden="true" fill="currentColor">
+<g stroke="currentColor" stroke-width="1.2" opacity=".72">
+<path d="M3 42H105 M3 54H105 M3 66H105 M3 78H105 M3 90H105"/>
+<path id="ledger"/>
 </g>
-<text x="24" y="89" font-size="65" font-family="Apple Symbols, Noto Music, serif">𝄞</text>
-<g id="staffNote"><ellipse rx="8" ry="5.5" transform="rotate(-20)"/><path d="M-7 2v37" stroke="#163f40" stroke-width="2"/></g>
-<text id="written" x="51" y="125" font-size="20" font-weight="600"></text>
-<text x="175" y="16">Left hand</text><text x="328" y="16">Right hand</text>
-<path fill="#d7eae1" stroke="#85b7a9" d="M113 51Q130 27 197 31Q260 32 301 54Q359 79 395 116Q397 128 367 116Q293 89 225 106L195 138Q182 142 165 127L178 95Q156 76 113 51Z"/>
-<g id="holes" stroke="#155753" stroke-width="2"></g>
-<g font-size="13"><text x="138" y="39">P</text><text x="168" y="31">R</text><text x="198" y="29">M</text><text x="228" y="32">I</text>
-<text x="267" y="101">I</text><text x="299" y="104">M</text><text x="331" y="111">R</text><text x="363" y="122">P</text></g>
-<g fill="#155753"><circle cx="226" cy="127" r="9"/><circle cx="322" cy="127" r="9"/></g><text x="274" y="131">Thumbs</text>
+<text x="8" y="91" font-size="76" font-family="Apple Symbols, Noto Music, serif">𝄞</text>
+<g id="staffNote"><ellipse rx="8" ry="5.5" transform="rotate(-20)"/><path d="M-7 2v37" stroke="currentColor" stroke-width="2"/></g>
 </svg>
-<div class="legend"><span>● Covered</span><span>○ Open</span><span>Player’s view</span></div>
+</div>
+<div id="lesson">
+<svg viewBox="0 0 360 185" role="img" id="diagram" fill="currentColor" text-anchor="middle">
+<g font-size="16" font-weight="600">
+<text x="95" y="15">Left hand</text><text x="265" y="15">Right hand</text>
+</g>
+<g font-size="15" font-weight="600" fill="var(--muted)">
+<text x="35" y="40">P</text><text x="75" y="40">R</text><text x="115" y="40">M</text><text x="155" y="40">I</text>
+<text x="205" y="40">I</text><text x="245" y="40">M</text><text x="285" y="40">R</text><text x="325" y="40">P</text>
+</g>
+<path fill="var(--glaze)" stroke="var(--edge)" stroke-width="1.6" d="M7 78C17 56 71 50 112 52C171 53 223 59 266 72C308 85 335 103 356 136Q361 148 345 145C276 126 218 124 165 136L122 173Q115 179 101 172L84 164Q78 161 82 152L94 126Q47 102 13 91Q3 87 7 78Z"/>
+<path stroke="var(--edge)" stroke-width="1.3" stroke-dasharray="3 3" d="M35 47V64 M75 47V60 M115 47V61 M155 47V65 M205 47V80 M245 47V70 M285 47V90 M325 47V108"/>
+<g id="holes"></g>
+<g transform="translate(255 162)">
+<circle class="covered" cx="-57" r="10"/><circle class="covered" cx="57" r="10"/>
+<text y="5" font-size="15" font-weight="500">Thumbs</text>
+</g>
+</svg>
+<div class="legend"><span><i></i>Covered</span><span><i></i>Open</span><span>Player’s view</span></div>
 <p id="tip"></p>
 </div>
 <div id="keys"></div>
@@ -114,5 +152,5 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
 </section>
 <footer><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Audio stays on this device. Nothing is recorded.</footer>
 </main>
-<script src="tuner.js"></script>
+<script src="tuner.js?v=2"></script>
 </html>
