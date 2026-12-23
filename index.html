@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ocarina tuner · Alto C</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ec;color:#163f40;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(680px,92%);margin:clamp(18px,5vh,56px) auto 26px}
+header,.row,.brand,button,footer{display:flex;align-items:center}
+header,.row{justify-content:space-between}
+.brand{gap:12px}
+h1,h2,p{margin:0}
+h1,h2{font:normal 32px Georgia,serif;letter-spacing:-1px}
+header{margin:0 4px 22px}
+small,.caption{font-size:13px;color:#526e6b}
+.tag{border:1px solid #c2cec3;border-radius:30px;padding:7px 13px;font-size:13px}
+section{background:#fffef9;border:1px solid #e0dfd4;border-radius:26px;padding:24px 30px;box-shadow:0 5px 16px #23423906}
+#panel{text-align:center;background:radial-gradient(ellipse at 50% 85%,#265957,#103f41 85%);color:#fffbee;border:0;overflow:hidden}
+#panel .row{color:#c1d9d1;font-size:13px}
+#state:before{content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#92aaa6;margin-right:8px}
+.live #state:before{background:#90f1bc;box-shadow:0 0 9px #90f1bc}
+.dial{position:relative;width:min(100%,520px);margin:2px auto 0}
+.dial svg{display:block;width:100%}
+#note{position:absolute;bottom:6%;width:100%;font:normal clamp(58px,14vw,96px)/1 Georgia,serif}
+sub{font:400 .4em -apple-system,sans-serif;vertical-align:baseline;color:#b5dfcf}
+#reading{font-variant-numeric:tabular-nums;color:#bce3d6;min-height:24px}
+button{border:0;font:inherit;cursor:pointer;justify-content:center;color:inherit;transition:background .15s,transform .15s}
+button:active{transform:scale(.96)}
+button:focus-visible{outline:3px solid #ec945e;outline-offset:3px}
+#mic{background:#ffbb8c;color:#183633;border-radius:32px;padding:16px 28px;margin:23px auto 14px;gap:10px;font-weight:650}
+#mic:hover{background:#ffcca8}
+#hint{font-size:14px;color:#cee2d9;line-height:1.45}
+#scale{margin-top:16px}
+h2{font-size:25px}
+#keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#keys button{flex:1 0 calc(12.5% - 6px)}
+#keys button.done{background:#c6e8d9;border-color:#91c8b6}
+#keys button.target{outline:2px solid #28786f;outline-offset:1px}
+select{background:transparent;color:inherit;border:0;font:24px Georgia,serif;max-width:75%}
+#restart{background:transparent;font-size:14px;padding:9px 4px;text-decoration:underline}
+#progress{margin-top:10px;font-weight:600;font-size:15px}
+#guide{margin-top:14px;line-height:1.4}
+@media(max-width:540px){select{font-size:21px}#keys button{flex-basis:calc(12.5% - 4px)}}
+#keys button{background:#edf2ea;border-radius:12px;height:62px;font:24px Georgia,serif;border-bottom:3px solid #dae4da}
+#keys sub{color:inherit;font-size:13px;align-self:center;margin-top:10px}
+#keys button:hover,#keys button.playing{background:#ffcca8;border-color:#ebb089}
+#keys button.heard{background:#206660;color:white;border-color:#143f40}
+footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0}
+@media(max-width:540px){section{padding:19px 14px}h1{font-size:26px}.brand{gap:6px}.brand svg{width:44px}h2{font-size:22px}#keys{gap:4px}#keys button{font-size:20px;height:53px;border-radius:8px}.caption{font-size:12px}.dial{margin:14px auto 6px}#hint{min-height:40px}.tag{padding:6px 10px}}
+
+#diagram{display:block;width:min(100%,470px);margin:6px auto 0}
+.legend{display:flex;justify-content:center;gap:16px;color:#155753;font-size:13px}
+#tip{text-align:center;margin:10px auto 0;line-height:1.4;font-size:15px;max-width:460px}
+#keys.song button{flex:1 0 14%;height:42px}
+#keys.song button:nth-child(n+7):nth-child(-n+14){flex-basis:10%}
+#keys.song button:nth-child(n+15){flex-basis:26%}
+@media(min-width:980px){
+ main{width:min(1060px,94%);display:grid;grid-template-columns:1fr 1.1fr;gap:20px}
+ header,footer{grid-column:1/-1;margin:0}
+ #scale{margin:0}#panel{display:flex;flex-direction:column;justify-content:center}
+ #note{font-size:74px}
+}
+@media(max-width:540px){
+ main{margin-top:12px}header{margin-bottom:10px}#panel{padding:13px 16px}
+ .dial{width:78%;margin:0 auto}#note{font-size:43px}#mic{margin:8px auto;padding:12px 20px}
+ #hint{min-height:20px;font-size:13px}#scale{margin-top:10px;padding:12px 14px}
+ #tip{font-size:14px}#keys.song button{height:34px}
+}
+</style>
+<main>
+<header><div class="brand">
+<svg width="56" height="44" viewBox="0 0 68 50" aria-hidden="true">
+<path fill="#28786f" d="M3 9Q19 -3 42 11Q51 16 65 37Q69 44 57 40Q38 30 25 34L12 47Q7 48 5 41L11 26Q10 20 3 15Q0 12 3 9"/>
+<g fill="#f6f4ec"><circle cx="12" cy="11" r="2"/><circle cx="20" cy="12" r="3"/><circle cx="29" cy="14" r="3"/><circle cx="38" cy="17" r="2.5"/><circle cx="30" cy="25" r="3"/><circle cx="39" cy="25" r="2"/><circle cx="47" cy="28" r="2.6"/><circle cx="54" cy="32" r="1.6"/></g></svg>
+<h1>Ocarina tuner</h1></div><span class="tag">Alto C</span></header>
+<section id="panel">
+<div class="row"><span id="state" role="status">Mic off</span><span>A4 = 440 Hz</span></div>
+<div class="dial">
+<svg viewBox="0 0 520 215" aria-hidden="true">
+<g transform="translate(260 303)" id="ticks"></g>
+<g fill="#bed9cf" font-size="16" text-anchor="middle"><text x="51" y="93">Flat</text><text x="260" y="22" fill="#a5efc9">In tune</text><text x="469" y="93">Sharp</text></g>
+<path id="needle" fill="#ffba8b" d="M256 38Q260 32 264 38L260 95Z" opacity=".55"/>
+</svg>
+<div id="note">–</div></div>
+<p id="reading">Waiting for a note</p>
+<button id="mic"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg><span>Start microphone</span></button>
+<p id="hint" role="status">Allow microphone access, then play one steady note.</p>
+</section>
+<section id="scale">
+<div class="row"><select id="exercise" aria-label="Practice mode"><option value="scale">C major scale</option><option value="song">Hot Cross Buns</option><option value="free">Free play</option></select><button id="restart">Restart</button></div>
+<p id="progress" role="status"></p>
+<div id="lesson">
+<svg viewBox="0 0 400 148" role="img" id="diagram" fill="#163f40" font-size="12" text-anchor="middle">
+<g stroke="#526e6b" stroke-width="1.2">
+<path d="M3 42H100 M3 54H100 M3 66H100 M3 78H100 M3 90H100"/>
+<path id="ledger" d="M59 30H87 M59 18H87"/>
+</g>
+<text x="24" y="89" font-size="65" font-family="Apple Symbols, Noto Music, serif">𝄞</text>
+<g id="staffNote"><ellipse rx="8" ry="5.5" transform="rotate(-20)"/><path d="M-7 2v37" stroke="#163f40" stroke-width="2"/></g>
+<text id="written" x="51" y="125" font-size="20" font-weight="600"></text>
+<text x="175" y="16">Left hand</text><text x="328" y="16">Right hand</text>
+<path fill="#d7eae1" stroke="#85b7a9" d="M113 51Q130 27 197 31Q260 32 301 54Q359 79 395 116Q397 128 367 116Q293 89 225 106L195 138Q182 142 165 127L178 95Q156 76 113 51Z"/>
+<g id="holes" stroke="#155753" stroke-width="2"></g>
+<g font-size="13"><text x="138" y="39">P</text><text x="168" y="31">R</text><text x="198" y="29">M</text><text x="228" y="32">I</text>
+<text x="267" y="101">I</text><text x="299" y="104">M</text><text x="331" y="111">R</text><text x="363" y="122">P</text></g>
+<g fill="#155753"><circle cx="226" cy="127" r="9"/><circle cx="322" cy="127" r="9"/></g><text x="274" y="131">Thumbs</text>
+</svg>
+<div class="legend"><span>● Covered</span><span>○ Open</span><span>Player’s view</span></div>
+<p id="tip"></p>
+</div>
+<div id="keys"></div>
+<p class="caption" id="guide"></p>
+</section>
+<footer><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Audio stays on this device. Nothing is recorded.</footer>
+</main>
+<script src="tuner.js"></script>
+</html>
