@@ -114,7 +114,9 @@ colors = (
 for n in notes:
     for R in (0, 1):
         mesh = b.data.meshes.new("hand")
-        mesh.from_pydata(pose(P, n, R).tolist(), [], (f if R else f[:, ::-1]).tolist())
+        mesh.from_pydata(
+            pose(P, n, R, chart=True).tolist(), [], (f if R else f[:, ::-1]).tolist()
+        )
         mesh.update()
         o = b.data.objects.new("pose", mesh)
         s.collection.objects.link(o)

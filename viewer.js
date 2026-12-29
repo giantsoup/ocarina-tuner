@@ -311,7 +311,7 @@
       refresh();
     }
     try {
-      const [[, indices], data] = await Promise.all([ready, fetchBytes(n + '.bin', signal)]);
+      const [[, indices], data] = await Promise.all([ready, fetchBytes(n + '.bin?v=2', signal)]);
       if (signal.aborted) return;
       hands = mesh(data, indices);
       panel.hidden = false;

@@ -93,7 +93,7 @@ def smooth(t):
     return (t * t * (3 - 2 * t))[:, None]
 
 
-def pose(P, n, R):
+def pose(P, n, R, *, chart=False):
     """Map the book mesh onto the chart, mirroring for the left hand.
     Blend each finger from its metacarpal into a curved axis through the
     requested pad contact. Offset raised pads for hole visibility.
@@ -188,4 +188,40 @@ def pose(P, n, R):
             * (1 - thumb)
             * (C + h[:, None] * H + depth[:, None] * N - B)
         )
+    _settle_wrist(W, P, n, R, U, V, chart)
     return W * a([1, -1, 1])
+
+
+def _settle_wrist(w, P, n, right, across, along, chart):
+    """Bring the thumb base closer to its pad without shifting the seal.
+    The orthographic chart retains its depth cut so the wrist is not clipped.
+    """
+    # Pitch the palm down around the knuckle line. The wrist follows the
+    # forearm, while the thumb pad and fingertips keep their chart contacts.
+
+    _, v, h = P.T
+    amount = np.clip((125 - v) / 66, 0, 1)
+    opposition = np.clip((-h - 24) / 17, 0, 1)
+    release = np.clip((v - 38) / 48, 0, 1)
+    amount *= 1 - opposition * release * release * (3 - 2 * release)
+    tilt = np.radians(25)
+    reach = 1.42 * (v - 99)
+    level = 1.42 * (np.maximum(h, -23) + 8)
+    advance = (np.cos(tilt) - 1) * reach - np.sin(tilt) * level
+    drop = np.sin(tilt) * np.maximum(reach, -149) + (np.cos(tilt) - 1) * level
+    w += (amount * (advance + 12))[:, None] * along
+    if chart:
+        w[:, 2] += amount * drop * opposition
+    else:
+        w[:, 2] += amount * drop
+
+    web = amount * np.clip((-h - 7) / 23, 0, 1) * np.clip((v - 5) / 28, 0, 1)
+    w += web[:, None] * across * 9
+    # Bring the heel of the hand around toward the index side.
+    heel = np.clip((102 - v) / 95, 0, 1) * amount
+    w -= heel[:, None] * across * (18 if right else 9)
+    if not right and n >= 85:
+        w += (opposition * release)[:, None] * np.array([8, 11, 0])
+    # Ease the bend between the thumb base and distal pad.
+    joint = opposition * np.exp(-(((v - 60) / 21) ** 2))
+    w += joint[:, None] * np.array([6, 8, 2] if right else [3, -7, 2])

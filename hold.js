@@ -28,7 +28,7 @@ function mark(x,y,type){
 }
 // The two orthographic renders share the hole chart’s coordinate system.
 function grip(n,side){
-  return `<image class="skin" href="grips/${side}${n}.webp" x="-60" y="-92" width="480" height="364"/>`;
+  return `<image class="skin" href="grips/${side}${n}.webp?v=2" x="-60" y="-92" width="480" height="364"/>`;
 }
 function draw(n,mask,sub){
   const support={};
