@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Holding guide · Alto C</title>
-<link rel="stylesheet" href="hold.css">
+<link rel="stylesheet" href="hold.css?v=4">
 <main>
 <nav><a href="./">← Tuner</a><a href="songs.html">Zelda songs →</a></nav>
 <header><small>12-HOLE ALTO C</small><h1>Holding the ocarina</h1>
@@ -12,6 +12,16 @@
 <div class="layout">
 <section>
 <div class="row"><nav id="pitch" aria-label="Change note"><a id="previous" aria-label="Lower note">‹</a><h2 id="title" aria-live="polite"></h2><a id="next" aria-label="Higher note">›</a></nav><button id="toggle">Hide hands</button></div>
+<p id="modelStatus" class="muted" role="status"></p>
+<div id="viewer">
+<canvas id="model" tabindex="0" aria-label="3D ocarina grip. Arrow keys rotate, plus and minus zoom, Home resets." aria-describedby="modelStatus"></canvas>
+<div class="views">
+<button data-view="top">Top</button><button data-view="under">Bottom</button><button data-view="edge">Side</button><button data-view="reset">Reset</button>
+<button data-view="out" aria-label="Zoom out">−</button><button data-view="in" aria-label="Zoom in">+</button>
+</div>
+</div>
+<hr>
+<h3>Fingering chart</h3>
 <p class="muted">Player’s view · Mouthpiece toward you</p>
 <svg id="hands" viewBox="-60 -92 480 364" role="img" aria-label="Hand placement">
 <defs>
@@ -63,7 +73,7 @@
 </div>
 <details><summary>Fit, safety and teaching references</summary>
 <p>Use the neck strap and practice seated over a cushion. Keep your wrists relaxed. If the ocarina tips, return to a secure grip before lifting another finger. Keep the voicing window on the underside clear.</p>
-<p>These illustrations use the Asian-style thumb sequence and a three-point grip. The small holes follow the layout in your photo. These are posed 3D renders. Thumb positions are schematic, and lifted fingers are spread for clarity. Subholes, accidentals and high notes vary by maker, so compare with the chart for your instrument and check your pitch in the tuner.</p>
+<p>These illustrations use the Asian-style thumb sequence and a three-point grip. The small holes follow the layout in your photo. The model approximates the instrument in the photos. Thumb positions are schematic, and lifted fingers are spread for clarity. Rotate to check your grip, then use the chart to confirm which holes to seal. Subholes, accidentals and high notes vary by maker, so compare with the chart for your instrument and check your pitch in the tuner.</p>
 <ul>
 <li>Hand models adapted from <a href="https://mint.gg/3d-hand-poser">Mint 3D Hand Poser</a> and posed for this guide.</li>
 <li><a href="https://pureocarinas.com/ocarina-tutorial/play-hold-ocarina-high-notes">Pure Ocarinas · Photos and video of the high-note grip</a></li>
@@ -74,5 +84,6 @@
 </details>
 </main>
 <script src="instrument.js"></script>
-<script src="hold.js?v=3d1"></script>
+<script src="hold.js?v=4"></script>
+<script src="viewer.js"></script>
 </html>

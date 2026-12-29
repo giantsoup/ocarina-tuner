@@ -45,3 +45,9 @@ li{margin:9px 0}
 #frontText{line-height:1.65}
 @media(max-width:360px){#pitch{gap:3px}button{font-size:13px;padding:6px}}
 @media(prefers-color-scheme:dark){svg{background:#142120}}
+#model{display:block;width:100%;height:auto;aspect-ratio:1.18;touch-action:none;cursor:grab;border-radius:14px;background:radial-gradient(ellipse at 45% 42%,#385959,#132c30)}
+#model:active{cursor:grabbing}
+#modelStatus{margin:10px 0;font-size:13px}
+.views{display:grid;grid-template-columns:1fr 1.55fr 1fr 1.2fr .9fr .9fr;gap:4px;margin-top:8px}
+.views button{padding:5px 1px;font-size:13px}
+.views button:nth-last-child(-n+2){font-size:20px}

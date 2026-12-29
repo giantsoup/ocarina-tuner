@@ -76,6 +76,8 @@ function render(){
   get('moves').innerHTML=stage<3?link(lessons[stage+1][0],'Next · '+lessons[stage+1][1]+' →'):link(72,'Return to the basic hold');
   get('notes').innerHTML=Object.keys(masks).map(Number).map(m=>link(m,noteName(m),m===n)).join('');
   draw(n,masks[n],[n===69||n===70,[69,71,73,75].includes(n)]);
+  get("model").dataset.note=n;
+  document.dispatchEvent(new CustomEvent("gripchange",{detail:n}));
 }
 get('toggle').onclick=()=>{
   const hidden=document.body.classList.toggle('noHands');
