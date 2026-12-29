@@ -19,13 +19,23 @@ const tips={
   88:'Keep just the left pinky down. Support the instrument with your right hand.',
   89:'Leave every hole open. Balance the instrument securely at the edges.'
 };
-const holes=[[35,80,10],[75,77,13],[115,78,12],[155,82,12],[205,98,13],[245,103,11],[285,108,11],[325,124,9],[75,102,5],[245,81,5]];
+// Player's view. The two subholes sit below the left ring and above the right middle.
+const holes=[
+  [45,109,8], [81,98,11], [120,84,10], [154,68,10],
+  [185,120,11], [218,99,7], [257,89,8], [290,92,7],
+  [88,120,5], [214,81,4]
+];
+const front=holes.slice(0,8);
+document.getElementById('fingerLabels').innerHTML=front.map(([x],i)=>
+  '<text x="'+x+'" y="40">'+'PRMIIMRP'[i]+'</text>').join('');
+document.getElementById('guides').setAttribute('d',front.map(([x,y,r],i)=>
+  'M'+x+' 47V'+(i===5?holes[9][1]-9:y-r-5)).join(' '));
 function drawHoles(svg,n,mini=false){
   const mask=fingerings[n];
   const points=[...holes,[53,165,11],[174,165,11]];
   svg.querySelector('.holes').innerHTML=points.map(([x,y,r],i)=>{
     const covered=i<8?mask[i]==='1':i>=10 && mask[i-2]==='1';
-    const size=mini?(i===8||i===9?5:14):r;
+    const size=mini && i!==8 && i!==9 ? Math.max(r,10) : r;
     return '<circle cx="'+x+'" cy="'+y+'" r="'+size+'" class="'+(covered?'covered':'open')+'"/>';
   }).join('');
 }
