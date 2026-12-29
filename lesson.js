@@ -3,14 +3,6 @@ const tune=songs.find(s=>s.id===params.get('song'));
 const full=params.get('full')==='1';
 const music=tune && (full?tune.full.flat():tune.simple);
 
-// Front holes from the player's left to right, then the two thumbs.
-// The subholes stay open throughout these arrangements.
-const fingerings={
-  72:'1111111111',74:'1111111011',76:'1111110011',77:'1111100011',
-  78:'1111001011',79:'1111000011',81:'1011000011',82:'1001001011',
-  83:'1001000011',84:'1000000011',85:'1000001001',86:'1000000001',
-  88:'1000000000',89:'0000000000'
-};
 const tips={
   78:'Keep the left hand and thumbs down. Cover only the ring finger on the right.',
   82:'Use B5 with your right ring finger down. Keep both thumbs covered.',
@@ -19,15 +11,9 @@ const tips={
   88:'Keep just the left pinky down. Support the instrument with your right hand.',
   89:'Leave every hole open. Balance the instrument securely at the edges.'
 };
-// Player's view. The two subholes sit below the left ring and above the right middle.
-const holes=[
-  [45,109,8], [81,98,11], [120,84,10], [154,68,10],
-  [185,120,11], [218,99,7], [257,89,8], [290,92,7],
-  [88,120,5], [214,81,4]
-];
 const front=holes.slice(0,8);
 document.getElementById('fingerLabels').innerHTML=front.map(([x],i)=>
-  '<text x="'+x+'" y="40">'+'PRMIIMRP'[i]+'</text>').join('');
+  '<text x="'+x+'" y="40">'+'IMRPIMRP'[i]+'</text>').join('');
 document.getElementById('guides').setAttribute('d',front.map(([x,y,r],i)=>
   'M'+x+' 47V'+(i===5?holes[9][1]-9:y-r-5)).join(' '));
 function drawHoles(svg,n,mini=false){

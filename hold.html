@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holding guide · Alto C</title>
+<link rel="stylesheet" href="hold.css">
+<main>
+<nav><a href="./">← Tuner</a><a href="songs.html">Zelda songs →</a></nav>
+<header><small>12-HOLE ALTO C</small><h1>Holding the ocarina</h1>
+<p>Open holes don’t mean letting go. Move a supporting finger onto solid ceramic before lifting the next one.</p></header>
+<nav id="steps" aria-label="Holding lessons"></nav>
+<div class="layout">
+<section>
+<div class="row"><nav id="pitch" aria-label="Change note"><a id="previous" aria-label="Lower note">‹</a><h2 id="title" aria-live="polite"></h2><a id="next" aria-label="Higher note">›</a></nav><button id="toggle">Hide hands</button></div>
+<p class="muted">Player’s view · Mouthpiece toward you</p>
+<svg id="hands" viewBox="-37 -58 438 315" role="img" aria-label="Hand placement">
+<defs>
+<linearGradient id="ceramic" x1="0" y1="0" x2=".25" y2="1">
+<stop stop-color="#69bfad"/><stop offset=".4" stop-color="#32877b"/><stop offset=".8" stop-color="#1b635e"/><stop offset="1" stop-color="#124642"/>
+</linearGradient>
+<linearGradient id="skin"><stop stop-color="#cb8262"/><stop offset=".35" stop-color="#efb691"/><stop offset=".8" stop-color="#f4c5a1"/><stop offset="1" stop-color="#e8a984"/></linearGradient>
+<linearGradient id="palm" x2=".3" y2="1"><stop stop-color="#edaf87"/><stop offset="1" stop-color="#f7cda7"/></linearGradient>
+</defs>
+<g id="body"></g><g id="fingers" class="skin"></g><g id="marks"></g>
+</svg>
+<div class="key"><span><i></i>Seal</span><span><i></i>Open</span><span><i></i>Support</span></div>
+<div id="frontText"></div>
+<hr>
+<div id="brace" hidden>
+<h3>Left index · Side view</h3>
+<svg viewBox="0 0 360 142" role="img" aria-label="Side of the upright index finger against the rounded left end, with its hole clear">
+<path d="M111 64Q135 28 199 35Q268 43 313 84Q271 116 178 115Q117 114 111 85Z" fill="url(#ceramic)" stroke="#174b47"/>
+<ellipse cx="164" cy="43" rx="14" ry="6" fill="#162d36" stroke="#bbe1d3"/>
+<g class="skin"><path d="M47 -6Q64 18 66 40L76 112C80 137 111 134 111 112L110 64Q110 28 87 -6Z" fill="url(#palm)" stroke="#97573e" stroke-width="1.5"/>
+<path d="M78 90q14 -5 25 -1M79 93q12 -4 23 -1M68 44q12 -4 25 -1" fill="none" stroke="#b1694e"/></g>
+<rect x="103" y="65" width="14" height="14" rx="2" fill="#ffb438" stroke="#743f0e" transform="rotate(45 110 72)"/>
+<path d="M164 35V18h22" stroke="currentColor" fill="none"/>
+<text x="192" y="22" fill="currentColor" font-size="15">Open hole</text>
+<text x="138" y="87" fill="white" font-size="15">Side contact</text>
+</svg>
+<p class="muted">Rest the side of the upright finger against the rounded end. Let the tip extend past the edge. Leave the hole open.</p>
+<hr></div>
+<h3>Thumbs underneath</h3>
+<p class="muted">Transparent body · Keep the central voicing window clear</p>
+<svg id="back" viewBox="0 18 360 180" role="img" aria-label="Thumb placement"></svg>
+<div id="thumbText"></div>
+<hr>
+<h3>How much to curl</h3>
+<p class="muted">Side view · One finger, shown twice</p>
+<svg viewBox="0 0 360 144" role="img" aria-label="Relaxed finger arch with the pad sealing a hole, then lifted slightly with the curve preserved">
+<defs>
+<g id="arch">
+<path fill="url(#palm)" stroke="#97573e" stroke-width="1.5" d="M-16 53Q25 25 54 28Q72 28 90 39Q103 48 111 53L146 74C165 87 149 105 126 99Q115 96 100 85L72 67Q61 61 49 63Q24 65 -16 92Z"/>
+<path d="M72 66q7 -8 12 -7M76 69l5 -4M102 86q5 -6 10 -6M51 34q8 -3 15 0M97 52l8 5" stroke="#b1694e" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+<path d="M127 65L146 77Q151 81 150 85Q138 80 124 71Z" fill="#ffdac4" stroke="#bd785b"/>
+</g>
+<path id="sideBody" d="M27 144Q48 104 119 100H143Q163 101 173 117V144Z" fill="url(#ceramic)" stroke="#16564f"/>
+</defs>
+<svg width="176" height="144"><use href="#sideBody"/><use href="#arch"/><circle cx="131" cy="99" r="5" fill="#167abd" stroke="#fff"/></svg>
+<svg x="184" width="176" height="144"><use href="#sideBody"/><use href="#arch" transform="rotate(-9 31 48)"/><ellipse cx="131" cy="100" rx="10" ry="3" fill="#162d36" stroke="#a9e2d8"/></svg>
+<g fill="white" font-size="14" text-anchor="middle"><text x="110" y="130">Seal</text><text x="294" y="130">Hover</text></g>
+</svg>
+<p class="muted">Keep a soft arch. Seal with the fleshy pad. Lift only enough for air to escape freely. The top view spreads lifted fingertips aside to show the holes.</p>
+</section>
+<aside>
+<article><small id="count"></small><h2 id="lessonTitle"></h2><p id="instruction"></p>
+<h3>Try it slowly</h3><p id="drill"></p><nav id="moves"></nav></article>
+<article><h3>Choose a fingering</h3><p class="muted">Start on C5. Tap any note to see both hands.</p><div id="notes"></div></article>
+</aside>
+</div>
+<details><summary>Fit, safety and teaching references</summary>
+<p>Use the neck strap and practice seated over a cushion. Keep your wrists relaxed. If the ocarina tips, return to a secure grip before lifting another finger. Keep the voicing window on the underside clear.</p>
+<p>These illustrations use the Asian-style thumb sequence and a three-point grip. The small holes follow the layout in your photo. Thumb positions are schematic. Subholes, accidentals and high notes vary by maker, so compare with the chart for your instrument and check your pitch in the tuner.</p>
+<ul>
+<li><a href="https://pureocarinas.com/ocarina-tutorial/play-hold-ocarina-high-notes">Pure Ocarinas · Photos and video of the high-note grip</a></li>
+<li><a href="https://site.stlocarina.com/bookletandchart/12HoleFinalPDF.pdf#page=2">STL Ocarina · How to hold a 12-hole ocarina (PDF)</a></li>
+<li><a href="https://pureocarinas.com/ocarina-fingering-system">Pure Ocarinas · Fingering systems and subholes</a></li>
+<li><a href="https://site.stlocarina.com/ocarinamaster/12bassC.pdf">STL Ocarina · C fingering patterns (bass chart, played an octave higher here)</a></li>
+</ul>
+</details>
+</main>
+<script src="instrument.js"></script>
+<script src="hands.js"></script>
+<script src="hold.js"></script>
+</html>

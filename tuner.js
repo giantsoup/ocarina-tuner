@@ -49,6 +49,8 @@ function display(freq){
 }
 const scale=[72,74,76,77,79,81,83,84];
 function fingering(n){
+  $('holdLink').href='hold.html?note='+n;
+  $('holdLink').textContent='How to hold '+noteText(n)+' →';
   $('lesson').hidden=false;
   $('staff').style.visibility='visible';
   const step=scale.indexOf(n);
