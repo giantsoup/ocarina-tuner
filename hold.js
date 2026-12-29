@@ -26,23 +26,23 @@ function mark(x,y,type){
   const path=type==='support'?'<rect x="-6" y="-6" width="12" height="12" rx="2" fill="#ffb438" stroke="#743f0e" transform="rotate(45)"/>':'<circle r="6" fill="#167abd" stroke="white"/>';
   return '<g transform="translate('+x+' '+y+')" stroke-width="1.6" data-contact="'+type+'">'+path+'</g>';
 }
+// The two orthographic renders share the hole chart’s coordinate system.
+function grip(n,side){
+  return `<image class="skin" href="grips/${side}${n}.webp" x="-60" y="-92" width="480" height="364"/>`;
+}
 function draw(n,mask,sub){
   const support={};
   if(n>=79) support[7]=[326,87];
   if(n>=85) support[0]=[21,105];
-  const contacts=holes.slice(0,8).map(([x,y],i)=>mask[i]==='1'?[x,y]:support[i]||raised[i]);
-  if(n>=85) contacts[0]=[13,120];
-  if(sub[0]) contacts[1]=[87,115];
-  if(sub[1]) contacts[5]=[215,85];
   get('body').innerHTML=shell+holes.map(([x,y,r],i)=>hole(x,y,(i<8?mask[i]==='1':sub[i-8])?Math.min(r,6):r)).join('');
-  get('fingers').innerHTML=hand(contacts,false,sub[0],n>=85)+hand(contacts,true,sub[1],n>=79);
+  get('fingers').innerHTML=grip(n,'f');
   get('marks').innerHTML=holes.map(([x,y],i)=>{
     if(i<8 && support[i]) return mark(...support[i],'support');
     return (i<8?mask[i]==='1':sub[i-8])?mark(x,y,'seal'):'';
   }).join('');
   get('brace').hidden=n<85;
   const L=mask[8]==='1',R=mask[9]==='1';
-  get('back').innerHTML=thumbs(L,R)+'<g opacity=".44">'+shell+'</g>'+
+  get('back').innerHTML=grip(n,'b')+'<g opacity=".46">'+shell+'</g>'+
     hole(84,98,13)+hole(220,99,11)+
     '<path d="M143 116l10 -12 10 12-10 5Z" fill="#132f32"/>'+
     (L?mark(84,98,'seal'):'')+mark(R?220:250,99,R?'seal':'support');
