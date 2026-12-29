@@ -55,8 +55,8 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
 #written{font:600 26px/1.15 Georgia,serif;color:var(--ink)}
 #staff{width:94px;flex:none;color:var(--ink)}
 #diagram{display:block;width:min(100%,432px);margin:auto;color:var(--ink)}
-#holes circle{fill:var(--open);stroke:var(--ink);stroke-width:2.5}
-#holes .covered,.covered{fill:var(--ink)}
+.holes circle{fill:var(--open);stroke:var(--ink);stroke-width:2.5}
+.holes .covered,.covered{fill:var(--ink)}
 .legend,.legend span{display:flex;align-items:center;justify-content:center;gap:6px}
 .legend{gap:16px;color:var(--muted);font-size:13px;margin-top:4px}
 .legend i{width:13px;height:13px;border:2px solid var(--ink);border-radius:50%;background:var(--open)}
@@ -95,12 +95,13 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
  #tip{font-size:14px}#keys.song button{height:34px}
 }
 </style>
+<link rel="stylesheet" href="lesson.css">
 <main>
 <header><div class="brand">
 <svg width="56" height="44" viewBox="0 0 68 50" aria-hidden="true">
 <path fill="#28786f" d="M3 9Q19 -3 42 11Q51 16 65 37Q69 44 57 40Q38 30 25 34L12 47Q7 48 5 41L11 26Q10 20 3 15Q0 12 3 9"/>
 <g fill="#f6f4ec"><circle cx="12" cy="11" r="2"/><circle cx="20" cy="12" r="3"/><circle cx="29" cy="14" r="3"/><circle cx="38" cy="17" r="2.5"/><circle cx="30" cy="25" r="3"/><circle cx="39" cy="25" r="2"/><circle cx="47" cy="28" r="2.6"/><circle cx="54" cy="32" r="1.6"/></g></svg>
-<h1>Ocarina tuner</h1></div><span class="tag">Alto C</span></header>
+<h1>Ocarina tuner</h1></div><a id="book" href="songs.html">Zelda songs →</a></header>
 <section id="panel">
 <div class="row"><span id="state" role="status">Mic off</span><span>A4 = 440 Hz</span></div>
 <div class="dial">
@@ -116,15 +117,16 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
 </section>
 <section id="scale">
 <div class="row"><select id="exercise" aria-label="Practice mode"><option value="scale">C major scale</option><option value="song">Hot Cross Buns</option><option value="free">Free play</option></select><button id="restart">Restart</button></div>
+<div id="modes" hidden><a id="simple">Simple</a><a id="full">Full melody</a></div>
 <div class="score" role="status">
 <div><div id="written"></div><p id="progress"></p></div>
-<svg viewBox="0 4 108 104" id="staff" aria-hidden="true" fill="currentColor">
+<svg viewBox="0 -12 108 120" id="staff" aria-hidden="true" fill="currentColor">
 <g stroke="currentColor" stroke-width="1.2" opacity=".72">
 <path d="M3 42H105 M3 54H105 M3 66H105 M3 78H105 M3 90H105"/>
-<path id="ledger"/>
+<path class="ledger"/>
 </g>
 <text x="8" y="91" font-size="76" font-family="Apple Symbols, Noto Music, serif">𝄞</text>
-<g id="staffNote"><ellipse rx="8" ry="5.5" transform="rotate(-20)"/><path d="M-7 2v37" stroke="currentColor" stroke-width="2"/></g>
+<g class="staffNote"><text x="-22" y="8" class="sharp" font-size="24"></text><ellipse rx="8" ry="5.5" transform="rotate(-20)"/><path d="M-7 2v37" stroke="currentColor" stroke-width="2"/></g>
 </svg>
 </div>
 <div id="lesson">
@@ -138,11 +140,11 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
 </g>
 <path fill="var(--glaze)" stroke="var(--edge)" stroke-width="1.6" d="M7 78C17 56 71 50 112 52C171 53 223 59 266 72C308 85 335 103 356 136Q361 148 345 145C276 126 218 124 165 136L122 173Q115 179 101 172L84 164Q78 161 82 152L94 126Q47 102 13 91Q3 87 7 78Z"/>
 <path stroke="var(--edge)" stroke-width="1.3" stroke-dasharray="3 3" d="M35 47V64 M75 47V60 M115 47V61 M155 47V65 M205 47V80 M245 47V70 M285 47V90 M325 47V108"/>
-<g id="holes"></g>
+<g id="holes" class="holes"></g>
 <g font-size="15" font-weight="500">
-<circle class="covered" cx="53" cy="165" r="11"/>
+
 <text x="53" y="197">Left thumb</text>
-<circle class="covered" cx="174" cy="165" r="11"/>
+
 <text x="174" y="197">Right thumb</text>
 </g>
 </svg>
@@ -152,7 +154,17 @@ footer{justify-content:center;gap:6px;color:#526e6b;font-size:13px;margin:20px 0
 <div id="keys"></div>
 <p class="caption" id="guide"></p>
 </section>
+<section id="sheet" hidden>
+<h2>Note guide</h2>
+<div class="listen"><button id="play">▶ Listen</button>
+<select id="tempo" aria-label="Playback speed"><option value="50">Slow</option><option value="80" selected>Steady</option><option value="112">Fast</option></select></div>
+<p id="advice"></p>
+<p class="caption">Tap a card to hear it. With the mic off, tap to enlarge the fingering above. Each staff shows pitch. Beat counts show how long to hold each note.</p>
+</section>
+<a id="nextSong" hidden></a>
 <footer><svg width="15" height="15" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M7 8V5a3 3 0 0 1 6 0v3"/></svg>Audio stays on this device. Nothing is recorded.</footer>
 </main>
-<script src="tuner.js?v=2"></script>
+<script src="songs.js"></script>
+<script src="lesson.js"></script>
+<script src="tuner.js?v=3"></script>
 </html>

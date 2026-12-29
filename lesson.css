@@ -1,0 +1,47 @@
+a{color:var(--ink);text-underline-offset:3px}
+#book{font-size:14px;font-weight:600;white-space:nowrap}
+.songbook .brand svg,.songbook .dial,.songbook #scale>.row:first-child{display:none}
+.songbook header{margin-bottom:8px}
+.songbook h1{font-size:clamp(21px,5vw,32px)}
+.songbook #panel{padding:16px;align-self:start}
+.songbook #panel .row{margin-bottom:6px}
+.songbook #reading{font-size:18px;font-weight:600;color:#fff}
+.songbook #mic{margin:9px auto;padding:12px 20px}
+.songbook #hint{min-height:21px}
+.songbook #scale{padding:12px 15px}
+.songbook #lesson{max-width:470px;margin:auto}
+.songbook #tip{min-height:42px}
+.songbook #guide{margin:6px 0 0}
+#modes:not([hidden]),.listen{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#modes a,#play,.listen select{font:600 14px system-ui;text-decoration:none;padding:11px 13px;border-radius:12px;border:1px solid var(--line)}
+#modes [aria-current],#play{background:var(--ink);color:var(--open)}
+#restart{margin-left:auto}
+#sheet{grid-column:1/-1;margin-top:12px;padding:16px}
+#sheet p{line-height:1.5;font-size:14px;margin:10px 0}
+.listen{margin:8px auto;justify-content:center}
+#sheet h2{font-size:22px}
+#sheet #keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:10px}
+#sheet #keys button{position:relative;display:flex;flex-direction:column;gap:3px;height:auto;padding:8px 0;color:var(--ink);font:bold 18px Georgia,serif}
+#sheet #keys small{font:12px system-ui;color:inherit}
+#sheet #keys small:first-child{position:absolute;top:8px;left:6px;font-size:11px}
+#sheet #keys svg:first-of-type{width:64px}
+#sheet #keys svg:last-of-type{width:96%}
+#sheet #keys button:is(.playing,.demo,:hover){background:var(--glaze);border-color:var(--ink)}
+#sheet #keys button.done:after{content:'✓';position:absolute;right:5px;top:5px}
+#sheet #keys button.target{outline-width:3px}
+#nextSong{display:block;text-align:right;margin:20px 0 4px}
+@media(max-width:540px){
+ #sheet #keys{grid-template-columns:repeat(3,1fr);gap:7px}
+ #sheet{padding:12px}
+
+ #play,.listen select{padding:10px 7px;font-size:13px}
+ #sheet #keys small{font-size:11px}
+ #sheet #keys button{font-size:16px}
+}
+@media(min-width:980px){
+ .songbook #panel{padding:28px;align-self:stretch}
+ .songbook .dial{display:block}
+}
+#panel[data-result="miss"] #hint{color:#ffcb9f;font-weight:600}
+#panel[data-result="hit"] #hint{color:#a5efc9;font-weight:600}
+#sheet{position:relative}

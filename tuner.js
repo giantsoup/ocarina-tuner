@@ -44,6 +44,7 @@ function display(freq){
   $('note').innerHTML=freq?nameOf(note):'–';
   const tuning=Math.abs(cents)<=8?'In tune':cents<0?'Flat':'Sharp';
   $('reading').textContent=freq ? freq.toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' cents · '+tuning : 'Waiting for a note';
+  if(tune) return;
   for(const key of $('keys').children) key.classList.toggle('heard',$('exercise').value!=='song' && Number(key.dataset.note)===note);
 }
 const scale=[72,74,76,77,79,81,83,84];
@@ -53,12 +54,9 @@ function fingering(n){
   const step=scale.indexOf(n);
   $('written').textContent=noteText(n);
   $('diagram').setAttribute('aria-label',noteText(n)+' fingering and sounding pitch');
-  $('staffNote').setAttribute('transform','translate(73 '+(60-step*6)+')');
-  $('ledger').setAttribute('d',step===7?'M59 30H87 M59 18H87':step>=5?'M59 30H87':'');
-  const holes=[[35,80,10],[75,77,13],[115,78,12],[155,82,12],[205,98,13],[245,103,11],[285,108,11],[325,124,9],[75,102,5],[245,81,5]];
-  const liftOrder=[8,5,6,7,4,3,2,1,0,0];
-  $('holes').innerHTML=holes.map(([x,y,r],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="'+(liftOrder[i]>step?'covered':'open')+'"/>').join('');
-  $('tip').textContent=[
+  drawStaff($('staff'),n);
+  drawHoles($('diagram'),n);
+  $('tip').textContent=tips[n]||[
     'Cover all eight main holes and both thumbs. Leave the two tiny holes open.',
     'Lift your right pinky. Keep both thumbs down.',
     'Lift your right ring finger and pinky.',
@@ -93,7 +91,7 @@ function coach(freq){
   const value=69+12*Math.log2(freq/440);
   const n=Math.round(value);
   if($('exercise').value==='free'){
-    if(scale.includes(n)) fingering(n);
+    if(fingerings[n]) fingering(n);
     else{
       $('lesson').hidden=true;
       $('staff').style.visibility='hidden';
@@ -108,9 +106,11 @@ function coach(freq){
   attempts++;
   const target=sequence[position];
   if(n!==target){
+    $('panel').dataset.result='miss';
     $('hint').textContent='Heard '+noteText(n)+'. Try '+noteText(target)+' ('+(n<target?'higher':'lower')+').';
     return;
   }
+  $('panel').dataset.result='hit';
   position++;
   progress();
   const next=sequence[position];
@@ -118,7 +118,9 @@ function coach(freq){
     noteText(n)+' correct! '+(next===n?'Pause, then play it again.':'Next: '+noteText(next)+'.');
 }
 function stop(message){
+  endDemo();
   release();
+  delete $('panel').dataset.result;
   session++;
   clearInterval(timer);
   stream?.getTracks().forEach(track=>track.stop());
@@ -136,6 +138,7 @@ function stop(message){
   display();
 }
 $('mic').onclick=async()=>{
+  endDemo();
   if(context && (stream || label.textContent==='Cancel')) return stop();
   if(!navigator.mediaDevices?.getUserMedia) return stop('Open this page directly in Safari or Chrome using HTTPS or localhost.');
   const id=++session;
@@ -177,31 +180,37 @@ $('mic').onclick=async()=>{
   }
 };
 function practice(){
+  endDemo();
   release();
+  delete $('panel').dataset.result;
   position=attempts=0;
   const mode=$('exercise').value;
-  sequence=mode==='song'?[64,62,60,64,62,60,60,60,60,60,62,62,62,62,64,62,60].map(n=>n+12):scale;
+  sequence=tune?music.map(note=>note.midi):mode==='song'?[64,62,60,64,62,60,60,60,60,60,62,62,62,62,64,62,60].map(n=>n+12):scale;
   $('keys').replaceChildren();
   $('keys').classList.toggle('song',mode==='song');
   $('restart').style.visibility=mode==='free'?'hidden':'visible';
-  $('guide').textContent=mode==='free'?'Tap a note to hear it.': 'Tap a note to hear it. Play at your own pace.'+(mode==='song'?' Leave a short gap between repeated notes.':'');
+  if(!tune) $('guide').textContent=mode==='free'?'Tap a note to hear it.': 'Tap a note to hear it. Play at your own pace.'+(mode==='song'?' Leave a short gap between repeated notes.':'');
   if(stream) $('hint').textContent=mode==='free'?'Hold one note and aim for the green center.':'Play '+noteText(sequence[0])+' to begin.';
-  for(const n of sequence) addKey(n);
+  sequence.forEach(addKey);
   progress();
 }
 $('exercise').onchange=practice;
 $('restart').onclick=practice;
+setupLesson();
 practice();
-function addKey(n){
+function addKey(n,index){
   const key=document.createElement('button');
   key.innerHTML=nameOf(n);
   key.dataset.note=n;
   key.title='Play '+names[n%12]+(Math.floor(n/12)-1)+' · '+hz(n).toFixed(1)+' Hz';
+  if(tune) addPicture(key,n,index);
   key.onclick=async()=>{
+    endDemo();
     if(!stream || $('exercise').value==='free'){
       fingering(n);
       if(!stream){
         $('progress').textContent='Fingering preview';
+        if(tune) $('scale').scrollIntoView({block:'nearest'});
         document.querySelector('.target')?.classList.remove('target');
         key.classList.add('target');
       }
@@ -222,7 +231,7 @@ function addKey(n){
     quietUntil=performance.now()+1150;
     release();
     display();
-    $('reading').textContent='Reference · '+key.textContent+' · '+hz(n).toFixed(1)+' Hz';
+    $('reading').textContent='Reference · '+noteText(n)+' · '+hz(n).toFixed(1)+' Hz';
     document.querySelector('.playing')?.classList.remove('playing');
     key.classList.add('playing');
     osc.onended=()=>{
