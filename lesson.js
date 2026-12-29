@@ -32,7 +32,7 @@ document.getElementById('guides').setAttribute('d',front.map(([x,y,r],i)=>
   'M'+x+' 47V'+(i===5?holes[9][1]-9:y-r-5)).join(' '));
 function drawHoles(svg,n,mini=false){
   const mask=fingerings[n];
-  const points=[...holes,[53,165,11],[174,165,11]];
+  const points=[...holes,[53,165,11],[193,165,11]];
   svg.querySelector('.holes').innerHTML=points.map(([x,y,r],i)=>{
     const covered=i<8?mask[i]==='1':i>=10 && mask[i-2]==='1';
     const size=mini && i!==8 && i!==9 ? Math.max(r,10) : r;
